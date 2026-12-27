@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Coffee truck demo site</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Outfit:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light;--pink:#f8bdb0;--blush:#fde6df;--brown:#2c1611;--red:#d63a1c;--soft:#6f4f47;--line:#ecd0c7}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:90px}
+body{margin:0;background:#fff;color:var(--brown);font:17px/1.6 Outfit,Arial,sans-serif;overflow-x:clip}
+.w{max-width:1240px;margin:auto;padding-inline:clamp(16px,3.2vw,40px)}
+h1,h2,h3,.big{font-family:Caprasimo,"Cooper Black",Georgia,serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,4.7vw,62px)}h2{font-size:clamp(30px,3.6vw,44px)}h3{font-size:23px}
+p{margin:12px 0 0;max-width:58ch}img,svg{display:block}img{width:100%}a{color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.demo{background:var(--brown);color:#fff;text-align:center;font-size:14px;padding:7px 16px}
+header{position:sticky;top:0;z-index:9;background:#fff}
+header .w{display:flex;align-items:center;gap:24px;min-height:78px}
+.logo{display:flex;align-items:center;gap:11px;font:22px/1 Caprasimo,Georgia,serif;text-decoration:none}.logo svg{width:46px;flex:none}
+nav{display:flex;gap:4px;margin-left:auto}nav a{padding:10px 15px;border-radius:99px;text-decoration:none;font-weight:500}nav a:hover{background:var(--blush)}nav a[aria-current]{background:var(--pink)}
+.b{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 26px;border-radius:99px;border:0;background:var(--red);color:#fff;font:700 17px Outfit,Arial;text-decoration:none;cursor:pointer;transition:transform .15s}.b:hover{transform:translateY(-2px)}
+.b.d{background:var(--brown)}.b.l{background:#fff;color:var(--brown)}.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.hero{background:var(--pink);overflow:hidden}
+.hero .w{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px;align-items:end}
+.hero .tx{position:relative;z-index:1;align-self:center;padding-block:56px 130px}.hero .tx p{font-size:20px;max-width:34ch}
+.hero svg{width:100%;overflow:visible}
+.today{background:var(--brown);color:#fff}.today .w{display:grid;grid-template-columns:auto 1fr auto;gap:10px 40px;align-items:center;padding-block:26px}.today .big{font-size:clamp(24px,3vw,34px);color:var(--pink)}.today p{margin:0;font-size:18px}
+section{padding-block:clamp(56px,7.5vw,104px)}.pk{background:var(--pink)}.bl{background:var(--blush)}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:10px 40px;margin-bottom:32px}.more{font-weight:700;color:var(--red);padding-block:10px}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.t{text-decoration:none}.t div{overflow:hidden;border-radius:22px}.t img{aspect-ratio:4/5;object-fit:cover;transition:transform .5s}.t:hover img{transform:scale(1.05)}
+.t h3{margin-top:16px;display:flex;justify-content:space-between;gap:12px}.t h3 b{font-weight:400;flex:none;color:var(--red)}.t p{margin-top:4px;color:var(--soft)}
+.split{display:grid;grid-template-columns:1fr 1fr;padding:0}.split>img{height:100%;min-height:380px;object-fit:cover}.split>div{align-self:center;padding:clamp(40px,7vw,110px) clamp(16px,5vw,80px)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}.tabs button{min-height:46px;padding:8px 20px;border-radius:99px;border:2px solid var(--brown);background:none;color:var(--brown);font:500 16px Outfit,Arial;cursor:pointer}.tabs [aria-pressed=true]{background:var(--brown);color:#fff}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:52px clamp(32px,6vw,88px)}.menu h2{padding-bottom:14px;border-bottom:3px solid var(--brown)}.menu.one{grid-template-columns:minmax(0,760px)}
+.it{display:grid;grid-template-columns:1fr auto;gap:0 20px;padding:15px 0;border-bottom:1px solid var(--line)}.it b{font-size:19px}.it span{color:var(--soft);grid-column:1}.it b+b{color:var(--red);white-space:nowrap}
+.sch{display:grid;gap:10px;margin-top:32px}.sch div{display:grid;grid-template-columns:130px 1fr auto;gap:2px 24px;align-items:center;background:var(--blush);border-radius:18px;padding:17px 24px}.sch b{font-size:18px}.sch .on{background:var(--red);color:#fff}.sch .off{background:#f6f1ef;color:var(--soft)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,72px);align-items:start}
+.est{background:var(--brown);color:#fff;border-radius:26px;padding:clamp(22px,3vw,38px)}.est .big{font-size:clamp(56px,8vw,92px);color:var(--pink);display:block;margin-top:22px}.est p{margin-top:4px}
+input[type=range]{width:100%;accent-color:var(--pink);height:44px;margin:0;padding:0;border:0;min-height:0}
+form{display:grid;grid-template-columns:1fr 1fr;gap:18px}label{font-weight:700;font-size:16px}.full{grid-column:1/-1}
+form input,select,textarea{display:block;width:100%;margin-top:6px;min-height:50px;padding:11px 15px;border:1.5px solid #a88278;border-radius:14px;background:#fff;color:var(--brown);font:16px Outfit,Arial}
+ul{margin:20px 0 0;padding:0;list-style:none}li{padding:13px 0;border-top:1.5px solid #2c161133}li b{display:block}
+footer{background:var(--brown);color:#f3dcd5;padding-block:46px;font-size:16px}footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px}footer .logo{color:#fff}
+[hidden]{display:none!important}
+.st{animation:s 4s ease-in-out infinite}@keyframes s{50%{transform:translateY(-8px)}}
+@media(max-width:900px){.hero .w{grid-template-columns:1fr;gap:0}.hero .tx{padding-block:44px 10px}.tiles{grid-template-columns:1fr 1fr}.split,.two,.menu,.today .w{grid-template-columns:1fr}.split>img{min-height:0;height:300px}header .w{flex-wrap:wrap;gap:4px 14px;padding-block:10px}header .b{margin-left:auto;min-height:46px;padding:8px 18px}nav{order:3;width:100%;margin:0;justify-content:space-between}nav a{padding:10px 12px}}
+@media(max-width:560px){form{grid-template-columns:1fr}.tiles{gap:22px 14px}.t h3{font-size:19px;margin-top:12px}.t p{font-size:15px;line-height:1.4}.sch div{grid-template-columns:1fr}.logo{font-size:18px}.logo svg{width:40px}header .b{font-size:15px;padding:8px 14px}nav a{padding:10px 9px;font-size:16px}.hero .b{width:100%}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style></head><body>
+<div class="demo">Demo website. Magpie Mile is a made-up coffee truck, and its menu, prices and stops are samples.</div>
+<header><div class="w"><a class="logo" href="#home"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#d63a1c"/><path d="M11 20h22v7a10 10 0 0 1-10 10h-2a10 10 0 0 1-10-10z" fill="#fff"/><path d="M33 22h2a4 4 0 0 1 0 9h-3" fill="none" stroke="#fff" stroke-width="3"/><path d="M18 16c-3-3 2-4 0-8M25 16c-3-3 2-4 0-8" fill="none" stroke="#f8bdb0" stroke-width="2.6" stroke-linecap="round"/></svg><span>Magpie Mile<br>Coffee</span></a><nav aria-label="Main"><a href="#home">Home</a><a href="#menu">Menu</a><a href="#find">Find us</a><a href="#book">Book us</a></nav><a class="b" href="#find">Today’s stop</a></div></header>
+
+<main id="v-home">
+<div class="hero"><div class="w"><div class="tx"><h1>Really good coffee, parked near you</h1><p>Espresso, cold brew and house-made syrups, served from our little trailer around Maple Hollow.</p><div class="row"><a class="b" href="#menu">See the menu</a><a class="b l" href="#book">Book us for an event</a></div></div>
+<svg viewBox="0 0 760 540" role="img" aria-label="A cream and red coffee trailer with its serving window open at sunrise">
+<defs><linearGradient id="bd" x2="0" y2="1"><stop stop-color="#fffaf3"/><stop offset="1" stop-color="#f6e3d3"/></linearGradient><linearGradient id="in" x2="0" y2="1"><stop stop-color="#5a2c1d"/><stop offset="1" stop-color="#8a4a2c"/></linearGradient><clipPath id="c"><path d="M130 176q0-66 66-66h400q74 0 74 74v216H130z"/></clipPath></defs>
+<circle cx="560" cy="150" r="138" fill="#ffd9a8"/>
+<path d="M-1600 400Q-900 300-300 378T260 340T800 356T1500 320T2600 400V560H-1600z" fill="#f3a596"/>
+<path d="M-1600 440Q-700 370-120 424T560 396T1300 410T2600 420V560H-1600z" fill="#e88a78"/>
+<rect x="-1600" y="462" width="4200" height="120" fill="#7a3a2a"/><rect x="-1600" y="462" width="4200" height="9" fill="#93493a"/>
+<g transform="translate(0 -26)"><path d="M20 58Q200 118 380 66T740 60" fill="none" stroke="#2c1611" stroke-width="3"/><g id="lights"></g></g>
+<path d="M20 26V470M740 26V470" stroke="#5a2c1d" stroke-width="9" stroke-linecap="round"/>
+<ellipse cx="400" cy="476" rx="318" ry="12" fill="#4d2117"/>
+<path d="M132 414H66l-22 14" fill="none" stroke="#2c1611" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><path d="M78 414v52" stroke="#2c1611" stroke-width="8"/><circle cx="78" cy="464" r="9" fill="#2c1611"/>
+<g clip-path="url(#c)"><path d="M130 100h550v310H130z" fill="url(#bd)"/><path d="M130 334h550v80H130z" fill="#d63a1c"/><path d="M130 326h550v8H130z" fill="#2c1611"/><path d="M632 100h50v310h-50z" fill="#2c1611" opacity=".1"/><path d="M130 110h550v16H130z" fill="#fff"/></g>
+<path d="M130 176q0-66 66-66h400q74 0 74 74v216H130z" fill="none" stroke="#2c1611" stroke-width="5"/>
+<rect x="188" y="180" width="300" height="132" rx="6" fill="url(#in)" stroke="#2c1611" stroke-width="5"/>
+<path d="M200 226h110" stroke="#2c1611" stroke-width="5"/><g fill="#fde6df"><path d="M206 206h16v18h-16zM228 206h16v18h-16z"/><path d="M252 200h18v24h-18z" fill="#f8bdb0"/><path d="M278 200h18v24h-18z" fill="#ffd9a8"/></g>
+<g><path d="M350 238h116v70H350z" fill="#dfe3e4"/><path d="M344 228h128v15H344z" fill="#f7f8f8"/><path d="M350 292h116v16H350z" fill="#9aa3a6"/><path d="M372 252h22v9h-22zM422 252h22v9h-22z" fill="#2c1611"/><path d="M394 256h14M444 256h14" stroke="#2c1611" stroke-width="5" stroke-linecap="round"/><path d="M375 276h17l-2 16h-13zM425 276h17l-2 16h-13z" fill="#fff"/><path d="M360 214h18v14h-18zM384 214h18v14h-18zM408 214h18v14h-18z" fill="#fde6df"/></g>
+<g transform="translate(0 20)"><path d="M232 312v-30q0-22 26-22h14q26 0 26 22v30z" fill="#2c1611"/><path d="M247 312v-32h36v32z" fill="#d63a1c"/><path d="M258 246h14v20h-14z" fill="#c98563"/><circle cx="265" cy="238" r="18" fill="#dc9a77"/><path d="M245 234q0-21 20-21t20 21q-20-9-40 0z" fill="#2c1611"/><path d="M283 230h13" stroke="#2c1611" stroke-width="5" stroke-linecap="round"/></g>
+<path d="M176 308h324v13H176z" fill="#fffaf3" stroke="#2c1611" stroke-width="4"/>
+<g id="aw"></g>
+<g fill="#fff" stroke="#2c1611" stroke-width="3"><path d="M322 284h20l-3 24h-14z"/><path d="M204 288h17l-3 20h-11z"/></g><path d="M320 281h24" stroke="#d63a1c" stroke-width="6" stroke-linecap="round"/>
+<path class="st" d="M213 280c-8-8 6-12 0-24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".85"/>
+<rect x="532" y="176" width="92" height="224" rx="8" fill="#fffaf3" stroke="#2c1611" stroke-width="4"/><circle cx="578" cy="222" r="26" fill="#f8bdb0" stroke="#2c1611" stroke-width="4"/><circle cx="545" cy="300" r="5" fill="#2c1611"/><path d="M534 334h88v64h-88z" fill="#d63a1c"/>
+<text x="262" y="381" text-anchor="middle" font-family="Caprasimo,Georgia,serif" font-size="35" fill="#fff">Magpie Mile</text>
+<path d="M386 400a50 50 0 0 1 100 0z" fill="#2c1611"/><circle cx="436" cy="428" r="42" fill="#2c1611"/><circle cx="436" cy="428" r="22" fill="#f6e3d3"/><circle cx="436" cy="428" r="7" fill="#d63a1c"/>
+<path d="M640 476l18-104h52l18 104" fill="none" stroke="#5a2c1d" stroke-width="7"/><path d="M650 366h68l8 92h-84z" fill="#2c1611"/><g stroke="#fde6df" stroke-width="4" stroke-linecap="round"><path d="M664 404h40M662 418h32M661 432h44"/></g><path d="M664 386h40" stroke="#f8bdb0" stroke-width="8" stroke-linecap="round"/>
+</svg></div></div>
+<div class="today"><div class="w"><span class="big" id="tday"></span><div><b id="tpl" style="font-size:21px"></b><p id="tnote"></p></div><a class="b" href="#find">This week’s stops</a></div></div>
+<section><div class="w"><div class="head"><h2>What regulars order</h2><a class="more" href="#menu">Full menu and prices</a></div><div class="tiles" id="tiles"></div></div></section>
+<section class="split pk"><img src="img/tools.jpg" alt="Coffee beans, ground coffee and a latte in espresso baskets"><div><h2>Fresh beans, small batches</h2><p>We buy from a small roaster nearby and pick up new bags every week. There’s always one bright coffee and one dark, chocolatey one on the bar.</p><p>Our vanilla, caramel and lavender syrups are cooked in our own kitchen.</p><div class="row"><a class="b d" href="#menu">See what’s on</a></div></div></section>
+<section class="split bl"><div><h2>We’ll bring the coffee bar to you</h2><p>Weddings, office mornings, school events and markets. We pull up, plug in and pour, and your guests order whatever they like.</p><div class="row"><a class="b" href="#book">Plan your event</a></div></div><img src="img/cheers.jpg" alt="Three people holding their coffees together"></section>
+</main>
+
+<main id="v-menu" hidden><section class="pk" style="padding-block:clamp(40px,5vw,68px)"><div class="w"><h1>Menu</h1><p>Prices are for 12 oz. Go up to 16 oz for $0.75. Oat and almond milk are $0.75.</p><div class="tabs" id="tabs" role="group" aria-label="Show"></div></div></section><section><div class="w menu" id="menu"></div></section></main>
+
+<main id="v-find" hidden><section><div class="w"><h1>Find us this week</h1><p>Today’s stop is marked in red. If the weather changes our plans, we update this page first.</p><div class="sch" id="sch"></div></div></section></main>
+
+<main id="v-book" hidden><section class="pk"><div class="w two"><div><h1>Book the coffee truck</h1><p>We need a flat spot about 20 feet long and one regular outlet, or we bring a quiet generator.</p><ul><li><b>Open bar</b>You cover the drinks, and guests order freely.</li><li><b>Drink tickets</b>You choose how many, and we stop when they run out.</li><li><b>Guests pay</b>We park and sell from the window, with a small minimum.</li></ul></div>
+<div class="est"><h2>How many drinks?</h2><p>Slide to your guest count for a rough idea.</p><label for="g" style="display:block;margin-top:20px"><span id="gn">80</span> guests</label><input type="range" id="g" min="20" max="300" step="10" value="80"><span class="big" id="dr"></span><p id="hr"></p></div></div></section>
+<section><div class="w two"><div><h2>Ask about your date</h2><p>Tell us the day, the place and roughly how many people. We’ll write back with one clear price.</p><p><b>Phone:</b> (555) 555-0142</p><img src="img/pour.jpg" alt="Milk being poured into a cup of coffee" style="border-radius:22px;margin-top:28px;aspect-ratio:3/2;object-fit:cover"></div><form id="f"><label>Your name<input id="ev-name" required autocomplete="name"></label><label>Phone<input id="ev-phone" type="tel" required autocomplete="tel"></label><label>Event date<input id="ev-date" type="date"></label><label>Guests<input id="ev-guests" type="number" min="1" inputmode="numeric"></label><label class="full">Type of event<select id="ev-type"><option>Wedding</option><option>Office morning</option><option>School or church event</option><option>Market or festival</option><option>Something else</option></select></label><label class="full">Anything else?<textarea id="ev-note" rows="4"></textarea></label><button class="b full">Send request</button><p class="full" id="msg" role="status" hidden style="margin:0;font-weight:700">This is a demo, so nothing was sent. On a real site, the request goes to the owner’s email.</p></form></div></section></main>
+
+<footer><div class="w"><div><span class="logo">Magpie Mile Coffee</span><p>Maple Hollow and nearby towns<br>(555) 555-0142</p></div><p>Demo website by Stefan<br>Photos from Unsplash</p></div></footer>
+<script>{
+const $=i=>document.getElementById(i);
+$('aw').innerHTML=Array.from({length:8},(_,i)=>`<path d="M${188+i*37.5} 172h37.5l${(i-3.5)*1.6+.8} 44a18.7 14 0 0 1-39 0z" fill="${i%2?'#fffaf3':'#d63a1c'}" stroke="#2c1611" stroke-width="3" stroke-linejoin="round"/>`).join('');
+$('lights').innerHTML=[[80,76],[150,89],[220,92],[290,85],[360,71],[430,56],[500,46],[570,42],[640,45],[700,53]].map(p=>`<path d="M${p[0]} ${p[1]}v9" stroke="#2c1611" stroke-width="4"/><circle cx="${p[0]}" cy="${p[1]+16}" r="8" fill="#fff3c9"/>`).join('');
+$('tiles').innerHTML=[['caramel','Iced caramel latte','$6','House caramel, a pinch of salt'],['cortado','Cortado','$4','Two shots, a little steamed milk'],['latte','Vanilla latte','$5.50','Real vanilla, made by us'],['cold','Sweet cream cold brew','$5.50','Steeped for 18 hours']].map(t=>`<a class="t" href="#menu"><div><img src="img/${t[0]}.jpg" alt=""></div><h3>${t[1]} <b>${t[2]}</b></h3><p>${t[3]}</p></a>`).join('');
+const M=[['Hot coffee',[['Drip coffee','Today’s roast, bottomless until 9 AM','$3'],['Americano','Two shots and hot water','$3.75'],['Cortado','Two shots, a little steamed milk','$4'],['Cappuccino','Thick foam, cocoa if you like','$4.75'],['Vanilla latte','Real vanilla, made by us','$5.50'],['Lavender honey latte','Local honey, not too sweet','$6']]],['Iced coffee',[['Cold brew','Steeped for 18 hours','$4.50'],['Sweet cream cold brew','Vanilla cream on top','$5.50'],['Iced caramel latte','House caramel, a pinch of salt','$6'],['Iced mocha','Dark chocolate and milk','$6'],['Espresso tonic','Bright, bubbly, with orange','$5.50']]],['Not coffee',[['Chai latte','Spicy, hot or iced','$5'],['Matcha latte','Whisked to order','$5.75'],['Hot chocolate','With whipped cream','$4'],['Strawberry lemonade','Fresh berries','$4.50'],['Kids’ steamer','Warm milk, any syrup','$3']]],['Something to eat',[['Blueberry muffin','Baked that morning','$3.50'],['Cinnamon roll','Weekends only','$4.50'],['Oatmeal cookie','Chewy, with sea salt','$2.75'],['Banana bread','A thick slice, warmed up','$3.75']]]];
+const T=['Everything',...M.map(s=>s[0])];let k=0;
+const menu=()=>{$('tabs').innerHTML=T.map((t,i)=>`<button type="button" aria-pressed="${i===k}">${t}</button>`).join('');$('menu').classList.toggle('one',k>0);$('menu').innerHTML=M.filter((s,i)=>!k||i===k-1).map(s=>`<div><h2>${s[0]}</h2>${s[1].map(i=>`<div class="it"><b>${i[0]}</b><b>${i[2]}</b><span>${i[1]}</span></div>`).join('')}</div>`).join('')};
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(b){k=[...$('tabs').children].indexOf(b);menu();$('tabs').children[k].focus()}};menu();
+const D=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],P=[['Riverside Park, by the playground','8 AM to 1 PM'],null,['County offices, Main Street','7 AM to 11 AM'],['Hospital parking lot, east side','6:30 AM to 11 AM'],['Maple Hollow High School','7 AM to 10 AM'],['Hardware store, Route 9','7 AM to noon'],['Farmers market, Mill Street','8 AM to 1 PM']],n=new Date().getDay();
+$('tday').textContent='Today, '+D[n];$('tpl').textContent=P[n]?P[n][0]:'We’re off today';$('tnote').textContent=P[n]?P[n][1]:`Back tomorrow at ${P[(n+1)%7][0]}, ${P[(n+1)%7][1]}`;
+$('sch').innerHTML=[1,2,3,4,5,6,0].map(i=>`<div class="${i===n?'on':P[i]?'':'off'}"><b>${D[i]}</b><span>${P[i]?P[i][0]:'Closed'}</span><b>${P[i]?P[i][1]:''}</b></div>`).join('');
+const est=()=>{const g=+$('g').value,d=Math.round(g*1.2/5)*5,h=Math.max(2,Math.ceil(d/60*2)/2);$('gn').textContent=g;$('dr').textContent=d+' drinks';$('hr').textContent=`About ${h} hours of serving, at one drink a minute.`};
+$('g').oninput=est;est();
+$('f').onsubmit=e=>{e.preventDefault();$('msg').hidden=false};
+const V=['home','menu','find','book'];
+const go=()=>{const v=V.includes(location.hash.slice(1))?location.hash.slice(1):'home';V.forEach(x=>$('v-'+x).hidden=x!==v);document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));scrollTo(0,0)};
+addEventListener('hashchange',go);go();
+}</script>
+</body></html>

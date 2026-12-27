@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Comfort food truck demo</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Instrument+Sans:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light;--but:#ffd25a;--teal:#0d4547;--deep:#08302f;--tom:#d93a22;--ink:#0b2f30;--soft:#4b6667;--line:#cfdedd}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:84px;scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.55 "Instrument Sans",Arial,sans-serif;overflow-x:clip}
+.w{max-width:1240px;margin:auto;padding-inline:clamp(16px,3.2vw,40px)}
+h1,h2,h3,.big{font-family:Shrikhand,Georgia,serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,5.6vw,76px)}h2{font-size:clamp(32px,4vw,50px)}h3{font-size:24px}
+p{margin:12px 0 0;max-width:58ch}img{display:block;width:100%;height:100%;object-fit:cover}a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--tom);outline-offset:3px}
+.demo{background:var(--deep);color:#fff;text-align:center;font-size:14px;padding:7px 16px}
+header{position:sticky;top:0;z-index:9;background:var(--but)}
+header .w{display:flex;align-items:center;gap:24px;min-height:72px}
+.logo{display:flex;align-items:center;gap:10px;font:27px/1 Shrikhand,Georgia,serif;text-decoration:none}.logo svg{width:40px;flex:none}
+nav{display:flex;gap:4px;margin-left:auto}nav a{padding:11px 14px;border-radius:99px;text-decoration:none;font-weight:600}nav a:hover{background:#0d454718}
+.b{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 26px;border-radius:99px;border:0;background:var(--tom);color:#fff;font-weight:700;text-decoration:none;cursor:pointer;transition:transform .15s}.b:hover{transform:translateY(-2px)}
+.b.o{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.hero{background:var(--but);display:grid;grid-template-columns:1fr 1fr;min-height:min(74vh,680px)}
+.hero>div:first-child{padding:clamp(36px,5vw,80px) clamp(24px,4vw,64px) clamp(36px,5vw,80px) max(clamp(16px,3.2vw,40px),calc((100vw - 1240px)/2 + 40px));align-self:center}
+.hero p{font-size:20px;max-width:38ch}.pic{border-radius:48% 0 0 0/38% 0 0 0;overflow:hidden;position:relative}.pic img{position:absolute;inset:0;object-position:50% 60%}
+.next{background:var(--teal);color:#fff}.next .w{display:grid;grid-template-columns:auto 1fr auto;gap:8px 40px;align-items:center;padding-block:26px}
+.next .big{font-size:clamp(26px,3vw,38px);color:var(--but)}.next p{margin:0;font-size:19px}.next .b{background:var(--but);color:var(--ink)}
+section{padding-block:clamp(56px,7vw,100px)}.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:8px 40px;margin-bottom:32px}.head p{color:var(--soft)}
+.day{display:grid;grid-template-columns:260px 1fr;gap:6px 28px;padding:18px 0;border-top:2px solid var(--line);align-items:baseline}
+.day .big{font-size:23px}.day.now{background:var(--but);border:0;border-radius:18px;padding:20px 24px;margin-inline:-24px}.day.now+.day{border:0}
+.sh{display:grid;grid-template-columns:1fr auto;gap:2px 24px;padding-block:3px}.sh b{white-space:nowrap}.day.off{color:var(--soft)}
+.now-t{font-size:14px;font-weight:700;color:#9e2411;display:block;font-family:"Instrument Sans",Arial}
+.menu{background:var(--teal);color:#fff}.menu .head p{color:#cfe3e1}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:28px;align-items:start}
+.dishes{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.d{background:#fff;color:var(--ink);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}.d .im{aspect-ratio:4/3;overflow:hidden}.d img{transition:transform .5s}.d:hover img{transform:scale(1.04)}
+.d>div:last-child{padding:18px 20px 20px;display:flex;flex-direction:column;flex:1}.d p{margin:6px 0 16px;color:var(--soft);font-size:16px}
+.ft{display:flex;justify-content:space-between;align-items:center;margin-top:auto;gap:10px}.ft>b{font-size:21px}
+.add{min-height:44px;padding:8px 20px;border:0;border-radius:99px;background:var(--but);font-weight:700;cursor:pointer}.add:hover{background:#ffc42e}
+.q{display:flex;align-items:center;gap:4px;font-weight:700}.q button{width:44px;height:44px;border-radius:50%;border:0;background:var(--but);font-size:22px;font-weight:700;cursor:pointer;line-height:1}.q span{min-width:28px;text-align:center}
+.or{position:sticky;top:92px;background:var(--but);color:var(--ink);border-radius:20px;padding:24px}.or>p{font-size:16px;margin-top:6px}
+.or label,form label{display:block;font-weight:600;font-size:15px}.or .f{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+input,select,textarea{display:block;width:100%;min-height:48px;margin-top:5px;padding:10px 14px;border:2px solid var(--line);border-radius:12px;background:#fff;font-size:16px}.or input,.or select{border-color:#fff}
+.msg{background:#fff;border-radius:18px 18px 18px 4px;padding:14px 16px;margin:16px 0;white-space:pre-line;overflow-wrap:anywhere;font-size:16px}
+.tot{display:flex;justify-content:space-between;font-weight:700;font-size:20px;margin-bottom:14px}.or .b{width:100%}.or small{display:block;margin-top:10px;font-size:14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px);align-items:center}.two .ph{border-radius:0 48% 20px 20px/0 38% 20px 20px;overflow:hidden;aspect-ratio:1}.two .ph img{object-position:50% 70%}
+dl{display:grid;grid-template-columns:auto 1fr;gap:12px 22px;margin:26px 0 0}dt{font-weight:700}dd{margin:0;color:var(--soft)}
+.book{background:var(--but)}form{display:grid;grid-template-columns:1fr 1fr;gap:16px;background:#fff;border-radius:20px;padding:clamp(20px,3vw,34px)}.full{grid-column:1/-1}
+footer{background:var(--deep);color:#fff;padding-block:44px}footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px 60px}footer p{font-size:15px;color:#cfe3e1}footer .logo{color:var(--but)}
+@media(max-width:1000px){.cols{grid-template-columns:minmax(0,1fr)}.or{position:static}}
+@media(max-width:760px){nav{display:none}header .b{margin-left:auto}.hero{grid-template-columns:minmax(0,1fr);min-height:0}.hero>div:first-child{padding:32px clamp(16px,3.2vw,40px) 30px}.pic{height:300px;border-radius:48% 0 0 0/60% 0 0 0}.next .w,.two{grid-template-columns:minmax(0,1fr)}.next .b{margin-top:10px}.day{grid-template-columns:minmax(0,1fr)}.day.now{margin-inline:-8px;padding-inline:16px}.head{margin-bottom:22px}}
+@media(max-width:560px){.dishes{grid-template-columns:minmax(0,1fr)}.sh{grid-template-columns:minmax(0,1fr)}.sh+.sh{margin-top:8px}form{grid-template-columns:minmax(0,1fr)}.logo{font-size:23px}header .b{padding-inline:18px}}
+@media(min-width:761px){header .b{min-height:46px;padding-block:8px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+<div class="demo">Example site for a made-up food truck, designed by Stefan. Menu, prices and stops are samples.</div>
+<header><div class="w"><a class="logo" href="#top"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#0d4547"/><path d="M29 8a16.5 16.5 0 1 0 11 24A14 14 0 0 1 29 8z" fill="#ffd25a"/></svg>Buttermoon</a>
+<nav aria-label="Main"><a href="#week">This week</a><a href="#menu">Menu</a><a href="#truck">The truck</a><a href="#book">Book us</a></nav><a class="b" href="#menu">Text ahead</a></div></header>
+<main id="top"><div class="hero"><div><h1>Comfort food with the crispy bits left on</h1><p>Golden melts, loaded fries and fried chicken, cooked to order in a little teal truck around Maple Hollow.</p><div class="row"><a class="b" href="#menu">See the menu</a><a class="b o" href="#week">Find us this week</a></div></div><div class="pic"><img src="img/fries.jpg" alt="A hand holding out a paper tray piled with loaded fries"></div></div>
+<div class="next"><div class="w"><div class="big" id="nd"></div><p>Next stop: <b id="np"></b><br><span id="nt"></span></p><a class="b" href="#menu">Text your order ahead</a></div></div>
+<section id="week"><div class="w"><div class="head"><h2>Where we’re parked this week</h2><p>Lunch and late shifts. If we have to move, this page changes first.</p></div><div id="days"></div></div></section>
+<section class="menu" id="menu"><div class="w"><div class="head"><h2>Pick your comfort</h2><p>Tap what you want and we’ll write the text for you.</p></div><div class="cols"><div class="dishes" id="dishes"></div>
+<aside class="or" aria-label="Your order"><h3>Text ahead, skip the line</h3><p>Your message builds itself as you pick.</p><div class="f"><label>Your name<input id="o-name" placeholder="Sam"></label><label>Pickup<select id="o-when"><option>ASAP</option><option>In 30 minutes</option><option>In 1 hour</option></select></label></div><div class="msg" id="msg" aria-live="polite"></div><div class="tot"><span>Total</span><span id="tot"></span></div><button class="b" id="copy">Copy my text</button><small id="cs" role="status">Send it to (555) 555-0142 and pay at the window.</small></aside></div></div></section>
+<section id="truck"><div class="w two"><div class="ph"><img src="img/truck.jpg" alt="A pale teal food truck with its window open and bunting along the side"></div><div><h2>Small truck, big Sunday-dinner energy</h2><p>We take the food people grew up on and give it one good twist. Pickle brine in the chicken. Chili crisp in the mac. Three cheeses where one would do.</p><p>Everything is fried, pressed and sauced after you order, so give us a few minutes and come hungry.</p><dl><dt>Meat-free</dt><dd>Classic melt, mac, sticks and soup</dd><dt>Payment</dt><dd>Cash, card and phone</dd><dt>Allergies</dt><dd>Tell us at the window or in your text</dd></dl></div></div></section>
+<section class="book" id="book"><div class="w two"><div><h2>Bring the truck to your place</h2><p>Work lunches, night shifts, graduations, weddings and block parties. Tell us the day and roughly how many people, and we’ll reply with a menu and a price.</p><p><b>(555) 555-0142</b><br>hello@buttermoon.example</p></div>
+<form id="f"><label>Name<input id="b-name" required autocomplete="name"></label><label>Phone or email<input id="b-contact" required></label><label>Date<input id="b-date" type="date"></label><label>How many people?<select id="b-size"><option>Under 50</option><option>50 to 100</option><option>100 to 200</option><option>More than 200</option></select></label><label class="full">What’s the occasion?<textarea id="b-note" rows="3"></textarea></label><button class="b full">Ask about a date</button><p class="full" id="fs" role="status" hidden style="margin:0;font-weight:700">This is an example, so nothing was sent. On a real site this goes straight to the owner.</p></form></div></section></main>
+<footer><div class="w"><div><span class="logo">Buttermoon</span><p>Maple Hollow and nearby towns<br>(555) 555-0142</p></div><p>Example website by Stefan. Buttermoon is not a real business.<br>Photos from Unsplash: Jay Gajjar, Pixzolo Photography, Snappr, Nahima Aparicio, Csaba Lévai, Crunch, David Trinks, Sohaim Siddiquee</p></div></footer>
+<script>{
+const $=i=>document.getElementById(i);
+const M=[['melt','Three-cheese melt','Cheddar, Swiss and provolone pressed on buttered bread, with two dips',10,'A toasted cheese sandwich cut in half with two dips'],
+['chicken','Pickle-brined chicken sandwich','Fried crisp, with pickles, slaw and mayo on toast',13,'A fried chicken sandwich with pickles on sesame toast'],
+['fries','Loaded fries','Melted cheese, crumbled bacon and fresh herbs',11,'A bowl of fries covered in cheese sauce and bacon'],
+['sticks','Hand-rolled mozzarella sticks','Five to an order, with spicy tomato mayo',8,'Fried mozzarella sticks with an orange dip'],
+['mac','Chili crisp mac','Creamy stovetop mac with a slow, gentle heat',9,'A teal bowl of creamy macaroni'],
+['soup','Tomato soup and half a melt','Made for dunking. Cold months only',9,'Tomato soup beside a grilled cheese sandwich']];
+// Weekly stops, Sunday first: [place, start hour, end hour]
+const S=[[["Farmers market, Mill Street",10,14]],[],[['Mill Street offices',11,14],['Fairview Works, gate 2',22,24]],[],[['Library parking lot',11,14]],[['Old Depot Brewery',16,21]],[['Saturday market, town square',10,14],['Old Depot Brewery',17,22]]];
+const N=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],now=new Date(),t=now.getDay(),hr=now.getHours()+now.getMinutes()/60;
+const h=x=>x===24?'midnight':x===12?'noon':(x%12)+(x<12?' AM':' PM'),span=s=>h(s[1])+' to '+h(s[2]);
+const on=i=>{const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+i);return d.toLocaleDateString('en-US',{month:'short',day:'numeric'})};
+let nx;for(let i=0;i<8&&!nx;i++){const s=S[(t+i)%7].find(s=>i||s[2]>hr);if(s)nx=[i,s]}
+$('nd').textContent=nx[0]===0?(nx[1][1]<=hr?'Open now':'Today'):nx[0]===1?'Tomorrow':N[(t+nx[0])%7];$('np').textContent=nx[1][0];$('nt').textContent=span(nx[1]);
+$('days').innerHTML=[0,1,2,3,4,5,6].map(i=>{const s=S[(t+i)%7];return `<div class="day${i?'':' now'}${s.length?'':' off'}"><div class="big">${i?'':'<span class="now-t">Today</span>'}${N[(t+i)%7]}, ${on(i)}</div><div>${s.length?s.map(x=>`<div class="sh"><span>${x[0]}</span><b>${span(x)}</b></div>`).join(''):'Off the road, prepping'}</div></div>`}).join('');
+let cart={chicken:1,sticks:1};
+const draw=()=>{M.forEach(m=>{const n=cart[m[0]]||0;$('q-'+m[0]).innerHTML=n?`<div class="q"><button data-k="${m[0]}" data-n="-1" aria-label="One less ${m[1]}">−</button><span>${n}</span><button data-k="${m[0]}" data-n="1" aria-label="One more ${m[1]}">+</button></div>`:`<button class="add" data-k="${m[0]}" data-n="1" aria-label="Add ${m[1]}">Add</button>`});
+const p=M.filter(m=>cart[m[0]]),nm=$('o-name').value.trim();
+$('msg').textContent=p.length?`Hi Buttermoon! Can I get:\n${p.map(m=>cart[m[0]]+' x '+m[1]).join('\n')}\nPickup: ${$('o-when').value.replace('In','in')}.\n${nm?'Thanks, '+nm:'Thanks!'}`:'Add something tasty and your text shows up here.';
+$('tot').textContent='$'+p.reduce((a,m)=>a+m[3]*cart[m[0]],0);$('copy').disabled=!p.length;$('copy').style.opacity=p.length?1:.5};
+$('dishes').innerHTML=M.map(m=>`<article class="d"><div class="im"><img src="img/${m[0]==="fries"?"fries-menu":m[0]}.jpg" alt="${m[4]}"></div><div><h3>${m[1]}</h3><p>${m[2]}</p><div class="ft"><b>$${m[3]}</b><div id="q-${m[0]}"></div></div></div></article>`).join('');
+$('dishes').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;const k=b.dataset.k,n=+b.dataset.n;cart[k]=Math.max(0,(cart[k]||0)+n);draw();($('q-'+k).querySelector(`[data-n="${n}"]`)||$('q-'+k).querySelector('button')).focus()};
+document.addEventListener('input',draw);
+$('copy').onclick=()=>{const no=()=>$('cs').textContent='Couldn’t copy here. Select the text above instead.';try{navigator.clipboard.writeText($('msg').textContent).then(()=>$('cs').textContent='Copied. On a real site, this button opens your messages.',no)}catch{no()}};
+$('f').onsubmit=e=>{e.preventDefault();$('f').reset();$('fs').hidden=false};
+draw();
+}</script></body></html>
